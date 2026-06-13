@@ -63,6 +63,12 @@ TODO.md
 documentacion/PLAN_*.md
 
 #######################
+# Claude Code
+#######################
+.claude/
+*.lscache
+
+#######################
 # IDEs y Editores
 #######################
 .vscode/
