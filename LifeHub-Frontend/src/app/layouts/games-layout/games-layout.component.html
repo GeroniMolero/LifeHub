@@ -1,0 +1,125 @@
+<div class="games-shell">
+
+  <!-- Sidebar -->
+  <aside class="games-sidebar" [class.games-sidebar--open]="menuOpen">
+
+    <div class="games-sidebar__brand">
+      <button class="brand-btn" routerLink="/games" (click)="closeMenu()">
+        <span class="brand-icon">&#x2694;&#xFE0F;</span>
+        <span class="brand-text">
+          <strong>LifeHub</strong>
+          <small>Suite de juegos</small>
+        </span>
+      </button>
+      <button class="sidebar-close" (click)="closeMenu()" aria-label="Cerrar menú">&#x2715;</button>
+    </div>
+
+    <nav class="games-sidebar__nav">
+      <a class="nav-link" routerLink="/games" routerLinkActive="nav-link--active"
+         [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5M6.75 8.25V21h10.5V8.25"/>
+          </svg>
+        </span>
+        <span class="nav-label">Lobby</span>
+      </a>
+      <a class="nav-link" routerLink="/games/create" routerLinkActive="nav-link--active"
+         (click)="closeMenu()">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16m8-8H4"/>
+          </svg>
+        </span>
+        <span class="nav-label">Nuevo personaje</span>
+      </a>
+    </nav>
+
+    <div class="games-sidebar__footer">
+      <button class="footer-user" *ngIf="currentUser" (click)="goToProfile()">
+        <span class="footer-user__avatar">{{ (currentUser.fullName || currentUser.email || 'U').charAt(0).toUpperCase() }}</span>
+        <div class="footer-user__info">
+          <strong>{{ currentUser.fullName || 'Usuario' }}</strong>
+          <small>{{ currentUser.email }}</small>
+        </div>
+      </button>
+
+      <div class="footer-actions">
+        <a routerLink="/home" class="footer-action-btn footer-action-btn--switch" (click)="closeMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Volver a LifeHub</span>
+        </a>
+        <button type="button" class="footer-action-btn footer-action-btn--logout" (click)="logout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+
+      <div class="sidebar-copyright">
+        <span>© 2026 LifeHub</span>
+        <span>Gerónimo Molero Rodríguez</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Overlay -->
+  <div class="games-overlay" *ngIf="menuOpen" (click)="closeMenu()"></div>
+
+  <!-- Main content -->
+  <main class="games-main">
+
+    <!-- Inline header with character chip selector -->
+    <header class="games-header">
+      <div class="games-header__left">
+        <button class="games-header__toggle" type="button" (click)="toggleMenu()" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+
+        <h1 class="games-header__title">{{ headerTitle }}</h1>
+
+        <!-- Character chips (only visible on lobby) -->
+        <div class="char-chips" *ngIf="chipState">
+          <button
+            class="char-chip"
+            *ngFor="let char of chipState.characters"
+            [class.char-chip--active]="char.id === chipState.selectedCharacterId"
+            (click)="onSelectCharacter(char.id)"
+            [title]="char.name + ' · ' + classNames[char.class]">
+            <span class="char-chip__level">Nv.{{ char.level }}</span>
+            <span class="char-chip__name">{{ char.name }}</span>
+            <span class="char-chip__class">{{ classNames[char.class] }}</span>
+            <span class="char-chip__pending" *ngIf="char.pendingLevelUps > 0">★</span>
+          </button>
+          <a routerLink="/games/create" class="char-chip char-chip--new"
+             *ngIf="chipState.canCreateMore" (click)="closeMenu()">+ Nuevo</a>
+        </div>
+      </div>
+
+      <!-- Header action buttons (e.g. edit profile) -->
+      <div class="games-header__right" *ngIf="headerActions.length > 0">
+        <button
+          *ngFor="let action of headerActions"
+          type="button"
+          class="games-header__action"
+          [ngClass]="action.variant || 'secondary'"
+          (click)="onHeaderAction(action)">
+          {{ action.label }}
+        </button>
+      </div>
+    </header>
+
+    <div class="games-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+</div>

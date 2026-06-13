@@ -1,0 +1,73 @@
+<div class="character-creation">
+
+  <!-- Paso: nombre -->
+  <div class="step step--name" *ngIf="step === 'name'">
+    <h2>Crea tu personaje</h2>
+    <p>Elige un nombre y responde el test para descubrir tu clase.</p>
+
+    <div class="name-form" *ngIf="!loading">
+      <label class="field-label" for="charName">Nombre del personaje</label>
+      <input
+        id="charName"
+        type="text"
+        class="name-input"
+        [(ngModel)]="name"
+        placeholder="Nombre..."
+        maxlength="50"
+        (keydown.enter)="startTest()"
+        autofocus />
+      <button class="btn btn--primary" (click)="startTest()" [disabled]="name.trim().length < 2">
+        Comenzar el test
+      </button>
+    </div>
+
+    <div class="loading-inline" *ngIf="loading">Cargando preguntas...</div>
+  </div>
+
+  <!-- Paso: test -->
+  <div class="step step--test" *ngIf="step === 'test' && questions.length > 0">
+
+    <div class="test-progress">
+      <div class="test-progress__bar">
+        <div class="test-progress__fill" [style.width.%]="progress"></div>
+      </div>
+      <span>{{ currentQuestion + 1 }} / {{ questions.length }}</span>
+    </div>
+
+    <div class="question-block" *ngIf="questions[currentQuestion] as q">
+      <p class="question-text">{{ q.text }}</p>
+
+      <div class="options-list">
+        <button
+          *ngFor="let opt of q.options"
+          class="option-btn"
+          [class.option-btn--selected]="answers[currentQuestion] === opt.index"
+          (click)="selectOption(opt.index)">
+          {{ opt.text }}
+        </button>
+      </div>
+    </div>
+
+    <div class="test-nav">
+      <button class="btn btn--secondary btn--sm" (click)="prevQuestion()" [disabled]="currentQuestion === 0">
+        Anterior
+      </button>
+      <button
+        class="btn btn--primary"
+        *ngIf="allAnswered"
+        [disabled]="creating"
+        (click)="createCharacter()">
+        {{ creating ? 'Creando...' : 'Crear personaje' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Paso: resultado -->
+  <div class="step step--done" *ngIf="step === 'done'">
+    <div class="done-icon">&#x2694;&#xFE0F;</div>
+    <h2>¡Personaje creado!</h2>
+    <p>Tu personaje <strong>{{ name }}</strong> está listo para combatir.</p>
+    <button class="btn btn--primary" (click)="goToLobby()">Ir al lobby</button>
+  </div>
+
+</div>

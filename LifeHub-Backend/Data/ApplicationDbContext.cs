@@ -11,6 +11,11 @@ namespace LifeHub.Data
         {
         }
 
+        public DbSet<GameCharacter> GameCharacters { get; set; }
+        public DbSet<BattleSession> BattleSessions { get; set; }
+        public DbSet<DailyBattleProgress> DailyBattleProgresses { get; set; }
+        public DbSet<CharacterBattleHistory> CharacterBattleHistories { get; set; }
+
         public DbSet<Friendship> Friendships { get; set; }
         public DbSet<Message> Messages { get; set; }
         public DbSet<Recommendation> Recommendations { get; set; }
@@ -246,6 +251,61 @@ namespace LifeHub.Data
             modelBuilder.Entity<AllowedWebsite>()
                 .HasIndex(w => w.Domain)
                 .IsUnique();
+
+            // ============ GAME CHARACTERS ============
+            modelBuilder.Entity<GameCharacter>()
+                .Property(c => c.Name).HasMaxLength(50);
+            modelBuilder.Entity<GameCharacter>()
+                .HasOne(c => c.User)
+                .WithMany(u => u.GameCharacters)
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<GameCharacter>()
+                .HasIndex(c => c.UserId);
+
+            // ============ BATTLE SESSIONS ============
+            modelBuilder.Entity<BattleSession>()
+                .Property(b => b.TurnLogJson).HasColumnType("nvarchar(max)");
+            modelBuilder.Entity<BattleSession>()
+                .Property(b => b.CurrentActorSide).HasMaxLength(10);
+            modelBuilder.Entity<BattleSession>()
+                .HasOne(b => b.AttackerCharacter)
+                .WithMany()
+                .HasForeignKey(b => b.AttackerCharacterId)
+                .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<BattleSession>()
+                .HasOne(b => b.DefenderCharacter)
+                .WithMany()
+                .HasForeignKey(b => b.DefenderCharacterId)
+                .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<BattleSession>()
+                .HasOne(b => b.WinnerCharacter)
+                .WithMany()
+                .HasForeignKey(b => b.WinnerCharacterId)
+                .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<BattleSession>()
+                .HasIndex(b => new { b.AttackerCharacterId, b.Status });
+
+            // ============ DAILY BATTLE PROGRESS ============
+            modelBuilder.Entity<DailyBattleProgress>()
+                .HasOne(d => d.Character)
+                .WithMany()
+                .HasForeignKey(d => d.CharacterId)
+                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<DailyBattleProgress>()
+                .HasIndex(d => new { d.CharacterId, d.Date })
+                .IsUnique();
+
+            // ============ CHARACTER BATTLE HISTORY ============
+            modelBuilder.Entity<CharacterBattleHistory>()
+                .Property(h => h.OpponentName).HasMaxLength(50);
+            modelBuilder.Entity<CharacterBattleHistory>()
+                .HasOne(h => h.Character)
+                .WithMany()
+                .HasForeignKey(h => h.CharacterId)
+                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<CharacterBattleHistory>()
+                .HasIndex(h => new { h.CharacterId, h.PlayedAt });
         }
     }
 }

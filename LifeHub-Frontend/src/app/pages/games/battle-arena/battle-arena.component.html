@@ -1,0 +1,143 @@
+<div class="battle-arena">
+
+  <!-- Loading -->
+  <div class="state-overlay" *ngIf="loading">
+    <span class="spinner"></span>
+    <p>Conectando a la batalla...</p>
+  </div>
+
+  <ng-container *ngIf="!loading && session">
+
+    <!-- Combatants row -->
+    <div class="combatants">
+
+      <!-- Attacker -->
+      <div class="combatant combatant--attacker"
+           [class.combatant--turn]="session.currentActorSide === 'attacker' && isInProgress">
+        <div class="combatant__class">{{ classNames[session.attackerCharacter.class] }}</div>
+        <div class="combatant__name">{{ session.attackerCharacter.name }}</div>
+        <div class="combatant__level">Nv. {{ session.attackerCharacter.level }}</div>
+
+        <div class="bar-group">
+          <div class="bar-label">
+            <span>HP</span>
+            <span>{{ session.attackerCurrentHp }} / {{ session.attackerCharacter.maxHealth }}</span>
+          </div>
+          <div class="bar bar--hp">
+            <div class="bar__fill"
+                 [style.width.%]="hpPercent(session.attackerCurrentHp, session.attackerCharacter)"
+                 [class.bar__fill--critical]="session.attackerCurrentHp < session.attackerCharacter.maxHealth * 0.25">
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-label">
+            <span>ST</span>
+            <span>{{ session.attackerCurrentStamina }} / {{ session.attackerCharacter.maxStamina }}</span>
+          </div>
+          <div class="bar bar--stamina">
+            <div class="bar__fill" [style.width.%]="staminaPercent(session.attackerCurrentStamina, session.attackerCharacter)"></div>
+          </div>
+        </div>
+
+        <div class="defending-tag" *ngIf="session.attackerDefending">Defendiendo</div>
+      </div>
+
+      <!-- VS -->
+      <div class="vs-divider">VS</div>
+
+      <!-- Defender -->
+      <div class="combatant combatant--defender"
+           [class.combatant--turn]="session.currentActorSide === 'defender' && isInProgress && !session.isBot">
+        <div class="combatant__class" *ngIf="session.defenderCharacter">
+          {{ classNames[session.defenderCharacter.class] }}
+          <span class="bot-tag" *ngIf="session.isBot">BOT</span>
+        </div>
+        <div class="combatant__name">{{ session.defenderCharacter?.name ?? '...' }}</div>
+        <div class="combatant__level" *ngIf="session.defenderCharacter">Nv. {{ session.defenderCharacter.level }}</div>
+
+        <ng-container *ngIf="session.defenderCharacter">
+          <div class="bar-group">
+            <div class="bar-label">
+              <span>HP</span>
+              <span>{{ session.defenderCurrentHp }} / {{ session.defenderCharacter.maxHealth }}</span>
+            </div>
+            <div class="bar bar--hp">
+              <div class="bar__fill"
+                   [style.width.%]="hpPercent(session.defenderCurrentHp, session.defenderCharacter)"
+                   [class.bar__fill--critical]="session.defenderCurrentHp < session.defenderCharacter.maxHealth * 0.25">
+              </div>
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-label">
+              <span>ST</span>
+              <span>{{ session.defenderCurrentStamina }} / {{ session.defenderCharacter.maxStamina }}</span>
+            </div>
+            <div class="bar bar--stamina">
+              <div class="bar__fill" [style.width.%]="staminaPercent(session.defenderCurrentStamina, session.defenderCharacter)"></div>
+            </div>
+          </div>
+        </ng-container>
+
+        <div class="defending-tag" *ngIf="session.defenderDefending">Defendiendo</div>
+      </div>
+    </div>
+
+    <!-- Turn indicator -->
+    <div class="turn-indicator" *ngIf="isInProgress">
+      <span *ngIf="isMyTurn" class="turn-mine">Tu turno</span>
+      <span *ngIf="!isMyTurn && !session.isBot" class="turn-waiting">Turno del oponente...</span>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="actions-panel" *ngIf="isInProgress && isMyTurn">
+      <button
+        *ngFor="let action of actions"
+        class="action-btn"
+        [class.action-btn--disabled]="!canAfford(action.cost) || submitting"
+        [disabled]="!canAfford(action.cost) || submitting"
+        (click)="submitAction(action.key)">
+        <span class="action-btn__icon">{{ action.icon }}</span>
+        <span class="action-btn__label">{{ action.label }}</span>
+        <span class="action-btn__cost" *ngIf="action.cost > 0">-{{ action.cost }} ST</span>
+      </button>
+    </div>
+
+    <div class="waiting-panel" *ngIf="isInProgress && !isMyTurn && !session.isBot">
+      <span class="spinner spinner--sm"></span>
+      <span>Esperando al oponente...</span>
+    </div>
+
+    <!-- Battle log -->
+    <div class="battle-log" *ngIf="session.turnLog.length > 0">
+      <div class="battle-log__title">Registro de combate</div>
+      <div class="battle-log__entries">
+        <div
+          *ngFor="let turn of session.turnLog"
+          class="log-entry"
+          [class.log-entry--new]="latestTurns.includes(turn)"
+          [class.log-entry--attacker]="turn.actorSide === 'attacker'"
+          [class.log-entry--defender]="turn.actorSide === 'defender'">
+          <span class="log-entry__turn">#{{ turn.turnNumber }}</span>
+          {{ turn.description }}
+        </div>
+        <div #logEnd></div>
+      </div>
+    </div>
+
+    <!-- Battle ended -->
+    <div class="battle-result" *ngIf="isCompleted">
+      <div class="battle-result__icon">{{ userWon ? '🏆' : '💀' }}</div>
+      <h3>{{ userWon ? '¡Victoria!' : 'Derrota' }}</h3>
+      <p>El ganador es <strong>{{ winner }}</strong></p>
+      <p class="result-ranked" *ngIf="session.rewardsGranted">XP otorgada por batalla clasificatoria.</p>
+      <p class="result-unranked" *ngIf="!session.rewardsGranted">Sin XP (batalla no clasificatoria).</p>
+      <button class="btn btn--primary" (click)="goToLobby()">Volver al lobby</button>
+    </div>
+
+  </ng-container>
+
+</div>

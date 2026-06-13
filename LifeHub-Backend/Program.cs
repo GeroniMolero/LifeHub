@@ -16,6 +16,7 @@ using LifeHub.Services.Users;
 using LifeHub.Services.AllowedWebsites;
 using LifeHub.Services.Admin;
 using LifeHub.Services.Notifications;
+using LifeHub.Services.Games;
 using Microsoft.AspNetCore.Identity;
 using LifeHub.Models;
 using Microsoft.IdentityModel.Tokens;
@@ -64,6 +65,8 @@ builder.Services.AddScoped<IMessageService, MessageService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAllowedWebsiteService, AllowedWebsiteService>();
 builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<ICharacterService, CharacterService>();
+builder.Services.AddScoped<IBattleService, BattleService>();
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<INotificationService, DiscordNotificationService>();
 
@@ -200,6 +203,7 @@ app.MapControllers();
 // SIGNALR HUB MAPPING
 // =============================
 app.MapHub<ChatHub>("/hubs/chat");
+app.MapHub<BattleHub>("/hubs/battle");
 
 // =============================
 // APPLY MIGRATIONS & SEED DATA

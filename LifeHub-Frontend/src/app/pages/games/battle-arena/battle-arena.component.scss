@@ -1,0 +1,280 @@
+.battle-arena {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100%;
+}
+
+// ── Loading ───────────────────────────────────────────────────────────────────
+
+.state-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 1rem;
+  opacity: 0.7;
+}
+
+// ── Combatants ────────────────────────────────────────────────────────────────
+
+.combatants {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.combatant {
+  background: rgba(255,255,255,0.06);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 0.3s;
+
+  &--turn { border-color: var(--color-primary, #6366f1); }
+
+  &__class {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  &__name  { font-size: 1.1rem; font-weight: 700; }
+  &__level { font-size: 0.8rem; opacity: 0.55; }
+
+  &--defender .combatant__name,
+  &--defender .combatant__class { text-align: right; }
+}
+
+.bot-tag {
+  background: rgba(239,68,68,0.25);
+  color: #f87171;
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.vs-divider {
+  align-self: center;
+  font-weight: 800;
+  font-size: 1rem;
+  opacity: 0.4;
+  letter-spacing: 0.05em;
+}
+
+.defending-tag {
+  font-size: 0.75rem;
+  background: rgba(99,102,241,0.2);
+  color: #a5b4fc;
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  align-self: flex-start;
+}
+
+// ── Bars ──────────────────────────────────────────────────────────────────────
+
+.bar-group { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.bar {
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s;
+    background: #10b981;
+
+    &--critical { background: #ef4444; }
+  }
+
+  &--stamina .bar__fill { background: #6366f1; }
+}
+
+// ── Turn indicator ────────────────────────────────────────────────────────────
+
+.turn-indicator {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.turn-mine    { color: #a5b4fc; }
+.turn-waiting { opacity: 0.55; }
+
+// ── Actions ───────────────────────────────────────────────────────────────────
+
+.actions-panel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+
+  @media (min-width: 480px) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.9rem 0.5rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+
+  &:hover:not(&--disabled):not(:disabled) {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  &--disabled, &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  &__icon  { font-size: 1.4rem; }
+  &__label { font-size: 0.8rem; font-weight: 600; }
+  &__cost  { font-size: 0.7rem; opacity: 0.55; }
+}
+
+// ── Waiting ───────────────────────────────────────────────────────────────────
+
+.waiting-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  opacity: 0.65;
+}
+
+// ── Battle log ────────────────────────────────────────────────────────────────
+
+.battle-log {
+  &__title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+    margin-bottom: 0.5rem;
+  }
+
+  &__entries {
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-right: 0.25rem;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+  }
+}
+
+.log-entry {
+  font-size: 0.82rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.04);
+  line-height: 1.4;
+  transition: background 0.3s;
+
+  &--new {
+    background: rgba(99,102,241,0.15);
+    animation: highlight 1.5s ease-out forwards;
+  }
+
+  &__turn {
+    opacity: 0.4;
+    font-size: 0.75rem;
+    margin-right: 0.4rem;
+  }
+
+  &--attacker &__turn { color: #a5b4fc; }
+  &--defender &__turn { color: #f9a8d4; }
+}
+
+@keyframes highlight {
+  0%   { background: rgba(99,102,241,0.3); }
+  100% { background: rgba(255,255,255,0.04); }
+}
+
+// ── Result ────────────────────────────────────────────────────────────────────
+
+.battle-result {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 16px;
+
+  &__icon { font-size: 2.5rem; }
+  h3 { margin: 0; font-size: 1.4rem; }
+  p  { margin: 0; opacity: 0.75; }
+}
+
+.result-ranked  { color: #10b981; }
+.result-unranked { opacity: 0.5 !important; }
+
+// ── Shared ────────────────────────────────────────────────────────────────────
+
+.spinner {
+  display: inline-block;
+  width: 1.5rem; height: 1.5rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+
+  &--sm { width: 1rem; height: 1rem; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+  &--primary { background: var(--color-primary, #6366f1); color: white; }
+}

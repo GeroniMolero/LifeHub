@@ -3,6 +3,7 @@ import { AuthGuard } from './guards/auth.guard';
 import { AdminGuard } from './guards/admin.guard';
 import { GuestGuard } from './guards/guest.guard';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
+import { GamesLayoutComponent } from './layouts/games-layout/games-layout.component';
 import { SpaceWorkspaceComponent } from './pages/spaces/space-workspace/space-workspace.component';
 import { creativeSpaceResolver } from './resolvers/creative-space.resolver';
 import { documentResolver } from './resolvers/document.resolver';
@@ -110,6 +111,29 @@ export const routes: Routes = [
           headerDescription: 'Panel de gestión y configuración de la plataforma'
         },
         loadComponent: () => import('./pages/admin/admin.component').then(m => m.AdminComponent)
+      },
+    ]
+  },
+  {
+    path: 'games',
+    component: GamesLayoutComponent,
+    canActivate: [AuthGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./pages/games/games-lobby/games-lobby.component').then(m => m.GamesLobbyComponent)
+      },
+      {
+        path: 'create',
+        loadComponent: () => import('./pages/games/character-creation/character-creation.component').then(m => m.CharacterCreationComponent)
+      },
+      {
+        path: 'battle/:id',
+        loadComponent: () => import('./pages/games/battle-arena/battle-arena.component').then(m => m.BattleArenaComponent)
+      },
+      {
+        path: 'profile/:id',
+        loadComponent: () => import('./pages/public-user/public-user.component').then(m => m.PublicUserComponent)
       }
     ]
   },

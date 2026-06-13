@@ -27,5 +27,6 @@ namespace LifeHub.Models
         public ICollection<SpacePermission> GrantedSpacePermissions { get; set; } = new List<SpacePermission>();
         public ICollection<DocumentVersion> DocumentVersions { get; set; } = new List<DocumentVersion>();
         public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
+        public ICollection<GameCharacter> GameCharacters { get; set; } = new List<GameCharacter>();
     }
 }

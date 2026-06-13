@@ -1,0 +1,147 @@
+.character-creation {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+// ── Steps ───────────────────────────────────────────────────────────────────
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  h2 { margin: 0; font-size: 1.5rem; }
+  p  { margin: 0; opacity: 0.7; }
+
+  &--done {
+    align-items: center;
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+}
+
+.done-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+// ── Name form ────────────────────────────────────────────────────────────────
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.name-input {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &:focus { border-color: var(--color-primary, #6366f1); }
+}
+
+.loading-inline { opacity: 0.5; }
+
+// ── Progress ─────────────────────────────────────────────────────────────────
+
+.test-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+
+  &__bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    background: var(--color-primary, #6366f1);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+}
+
+// ── Question ─────────────────────────────────────────────────────────────────
+
+.question-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.option-btn {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+
+  &:hover { background: rgba(255,255,255,0.1); transform: translateX(2px); }
+
+  &--selected {
+    border-color: var(--color-primary, #6366f1);
+    background: rgba(99,102,241,0.15);
+  }
+}
+
+// ── Navigation ───────────────────────────────────────────────────────────────
+
+.test-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+// ── Buttons ──────────────────────────────────────────────────────────────────
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  text-decoration: none;
+
+  &:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  &--primary   { background: var(--color-primary, #6366f1); color: white; }
+  &--secondary { background: rgba(255,255,255,0.1); color: inherit; }
+  &--sm        { padding: 0.35rem 0.9rem; font-size: 0.8rem; }
+}

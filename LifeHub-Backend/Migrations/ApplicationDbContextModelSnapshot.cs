@@ -17,7 +17,7 @@ namespace LifeHub.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.0")
+                .HasAnnotation("ProductVersion", "10.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -183,6 +183,120 @@ namespace LifeHub.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("LifeHub.Models.BattleSession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AttackerCharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttackerCurrentHp")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttackerCurrentStamina")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("AttackerDefending")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("BotDifficulty")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CurrentActorSide")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int>("CurrentTurn")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DefenderCharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DefenderCurrentHp")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DefenderCurrentStamina")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("DefenderDefending")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsBot")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsRanked")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RewardsGranted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TurnLogJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("WinnerCharacterId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DefenderCharacterId");
+
+                    b.HasIndex("WinnerCharacterId");
+
+                    b.HasIndex("AttackerCharacterId", "Status");
+
+                    b.ToTable("BattleSessions");
+                });
+
+            modelBuilder.Entity("LifeHub.Models.CharacterBattleHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BotDifficulty")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsBot")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("OpponentName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("PlayedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Won")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterId", "PlayedAt");
+
+                    b.ToTable("CharacterBattleHistories");
+                });
+
             modelBuilder.Entity("LifeHub.Models.CreativeSpace", b =>
                 {
                     b.Property<int>("Id")
@@ -229,6 +343,34 @@ namespace LifeHub.Migrations
                     b.HasIndex("OwnerId", "Name");
 
                     b.ToTable("CreativeSpaces");
+                });
+
+            modelBuilder.Entity("LifeHub.Models.DailyBattleProgress", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int>("MaxRankedBattles")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RankedBattlesPlayed")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterId", "Date")
+                        .IsUnique();
+
+                    b.ToTable("DailyBattleProgresses");
                 });
 
             modelBuilder.Entity("LifeHub.Models.Document", b =>
@@ -413,6 +555,60 @@ namespace LifeHub.Migrations
                         .IsUnique();
 
                     b.ToTable("Friendships");
+                });
+
+            modelBuilder.Entity("LifeHub.Models.GameCharacter", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Class")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Endurance")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Experience")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Intelligence")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("PendingLevelUps")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Speed")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Strength")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Vitality")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("GameCharacters");
                 });
 
             modelBuilder.Entity("LifeHub.Models.Message", b =>
@@ -789,6 +985,42 @@ namespace LifeHub.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("LifeHub.Models.BattleSession", b =>
+                {
+                    b.HasOne("LifeHub.Models.GameCharacter", "AttackerCharacter")
+                        .WithMany()
+                        .HasForeignKey("AttackerCharacterId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("LifeHub.Models.GameCharacter", "DefenderCharacter")
+                        .WithMany()
+                        .HasForeignKey("DefenderCharacterId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("LifeHub.Models.GameCharacter", "WinnerCharacter")
+                        .WithMany()
+                        .HasForeignKey("WinnerCharacterId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("AttackerCharacter");
+
+                    b.Navigation("DefenderCharacter");
+
+                    b.Navigation("WinnerCharacter");
+                });
+
+            modelBuilder.Entity("LifeHub.Models.CharacterBattleHistory", b =>
+                {
+                    b.HasOne("LifeHub.Models.GameCharacter", "Character")
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Character");
+                });
+
             modelBuilder.Entity("LifeHub.Models.CreativeSpace", b =>
                 {
                     b.HasOne("LifeHub.Models.ApplicationUser", "Owner")
@@ -798,6 +1030,17 @@ namespace LifeHub.Migrations
                         .IsRequired();
 
                     b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("LifeHub.Models.DailyBattleProgress", b =>
+                {
+                    b.HasOne("LifeHub.Models.GameCharacter", "Character")
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Character");
                 });
 
             modelBuilder.Entity("LifeHub.Models.Document", b =>
@@ -873,6 +1116,17 @@ namespace LifeHub.Migrations
                     b.Navigation("Receiver");
 
                     b.Navigation("Requester");
+                });
+
+            modelBuilder.Entity("LifeHub.Models.GameCharacter", b =>
+                {
+                    b.HasOne("LifeHub.Models.ApplicationUser", "User")
+                        .WithMany("GameCharacters")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("LifeHub.Models.Message", b =>
@@ -1024,6 +1278,8 @@ namespace LifeHub.Migrations
                     b.Navigation("FriendshipsInitiated");
 
                     b.Navigation("FriendshipsReceived");
+
+                    b.Navigation("GameCharacters");
 
                     b.Navigation("GrantedSpacePermissions");
 

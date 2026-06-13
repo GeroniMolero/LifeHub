@@ -1,0 +1,158 @@
+<div class="games-lobby">
+
+  <!-- Loading -->
+  <div class="state-panel state-panel--loading" *ngIf="loading">
+    <span class="spinner"></span>
+    <p>Cargando personajes...</p>
+  </div>
+
+  <!-- No characters -->
+  <div class="state-panel state-panel--empty" *ngIf="!loading && characters.length === 0">
+    <div class="state-panel__icon">⚔️</div>
+    <h3>Sin personaje</h3>
+    <p>Todavía no has creado ningún personaje. Realiza el test para descubrir tu clase.</p>
+    <a routerLink="/games/create" class="rpg-btn rpg-btn--primary">Crear personaje</a>
+  </div>
+
+  <!-- No selection -->
+  <div class="state-panel" *ngIf="!loading && characters.length > 0 && !selectedCharacter">
+    <p>Selecciona un personaje en la barra superior.</p>
+  </div>
+
+  <!-- Character sheet -->
+  <ng-container *ngIf="!loading && selectedCharacter">
+
+    <div class="char-sheet" *ngIf="!loadingDetail">
+
+      <!-- ── Left: avatar + stats ── -->
+      <div class="char-sheet__left">
+
+        <div class="avatar-box">
+          <div class="avatar-box__icon">{{ classIcons[selectedCharacter.class] }}</div>
+          <div class="avatar-box__meta">
+            <span class="avatar-box__class">{{ className(selectedCharacter) }}</span>
+            <span class="avatar-box__level">Nivel {{ selectedCharacter.level }}</span>
+          </div>
+          <button class="avatar-box__delete" (click)="deleteCharacter(selectedCharacter)" title="Eliminar personaje">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Stat bars -->
+        <div class="stat-panel">
+          <div class="stat-row" *ngFor="let s of statList">
+            <span class="stat-row__label">{{ s.label }}</span>
+            <div class="stat-row__track">
+              <div class="stat-row__fill stat-row__fill--{{ s.key }}"
+                   [style.width.%]="statPercent(s.value)"></div>
+            </div>
+            <span class="stat-row__val">{{ s.value }}</span>
+          </div>
+        </div>
+
+        <!-- XP -->
+        <div class="xp-panel">
+          <div class="xp-panel__bar">
+            <div class="xp-panel__fill" [style.width.%]="xpPercent(selectedCharacter)"></div>
+          </div>
+          <span class="xp-panel__text">{{ selectedCharacter.experience }} / {{ selectedCharacter.experienceToNextLevel }} XP</span>
+        </div>
+
+      </div>
+
+      <!-- ── Right: name + arena + history ── -->
+      <div class="char-sheet__right">
+
+        <!-- Character name header -->
+        <div class="char-name-block">
+          <h2 class="char-name-block__name">{{ selectedCharacter.name }}</h2>
+          <span class="levelup-badge" *ngIf="selectedCharacter.pendingLevelUps > 0">
+            ★ ¡Nivel {{ selectedCharacter.level }}!
+          </span>
+        </div>
+
+        <!-- Level-up choice -->
+        <div class="levelup-panel" *ngIf="selectedCharacter.pendingLevelUps > 0 && levelUpOptions">
+          <div class="levelup-panel__title">⭐ Elige tu mejora</div>
+          <p class="levelup-panel__hint">+4 a la estadística elegida:</p>
+          <div class="levelup-panel__opts">
+            <button class="rpg-btn rpg-btn--opt1" (click)="applyLevelUp(levelUpOptions.option1.statKey)">
+              {{ levelUpOptions.option1.label }} +{{ levelUpOptions.option1.amount }}
+            </button>
+            <button class="rpg-btn rpg-btn--opt2" (click)="applyLevelUp(levelUpOptions.option2.statKey)">
+              {{ levelUpOptions.option2.label }} +{{ levelUpOptions.option2.amount }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Arena section -->
+        <div class="arena-panel">
+          <div class="arena-panel__header">
+            <span class="arena-panel__swords">⚔️</span>
+            <span class="arena-panel__title">ARENA</span>
+            <span class="arena-panel__swords">⚔️</span>
+          </div>
+
+          <p class="arena-panel__battles" *ngIf="dailyProgress">
+            <ng-container *ngIf="battlesRemaining > 0">
+              Te quedan <strong>{{ battlesRemaining }}</strong> combate{{ battlesRemaining === 1 ? '' : 's' }} clasificatorio{{ battlesRemaining === 1 ? '' : 's' }} para hoy.
+            </ng-container>
+            <ng-container *ngIf="battlesRemaining === 0">
+              Has agotado tus combates clasificatorios de hoy. Las siguientes batallas no darán XP.
+            </ng-container>
+          </p>
+          <p class="arena-panel__battles" *ngIf="!dailyProgress">
+            Cargando progreso diario...
+          </p>
+
+          <p class="arena-panel__levelup-warn" *ngIf="selectedCharacter.pendingLevelUps > 0">
+            Aplica tu subida de nivel antes de combatir.
+          </p>
+
+          <div class="arena-panel__buttons">
+            <button *ngFor="let d of difficulties"
+                    class="rpg-btn rpg-btn--battle"
+                    [class.rpg-btn--easy]="d.value === 0"
+                    [class.rpg-btn--medium]="d.value === 1"
+                    [class.rpg-btn--hard]="d.value === 2"
+                    [disabled]="startingBattle || selectedCharacter.pendingLevelUps > 0"
+                    (click)="startBotBattle(d.value)">
+              {{ d.label }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Battle history -->
+        <div class="history-panel">
+          <div class="history-panel__title">Historial</div>
+          <div class="history-panel__empty" *ngIf="battleHistory.length === 0">
+            Sin combates registrados aún.
+          </div>
+          <div class="history-list" *ngIf="battleHistory.length > 0">
+            <div class="history-entry"
+                 *ngFor="let e of battleHistory"
+                 [class.history-entry--won]="e.won"
+                 [class.history-entry--lost]="!e.won">
+              <span class="history-entry__icon">{{ e.won ? '🏆' : '💀' }}</span>
+              <span class="history-entry__opp">
+                vs <strong>{{ e.opponentName }}</strong>
+                <span class="history-entry__tag" *ngIf="e.isBot">&nbsp;· {{ difficultyNames[e.botDifficulty] }}</span>
+              </span>
+              <span class="history-entry__date">{{ e.playedAt | date:'dd/MM HH:mm' }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Detail loading -->
+    <div class="state-panel" *ngIf="loadingDetail">
+      <span class="spinner"></span>
+    </div>
+
+  </ng-container>
+
+</div>
