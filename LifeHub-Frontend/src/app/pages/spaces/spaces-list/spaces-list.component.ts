@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, inject } from '@angular/core';
+﻿import { Component, DestroyRef, OnDestroy, OnInit, inject , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -22,6 +22,7 @@ import { ModalComponent } from '../../../components/modal/modal.component';
 @Component({
   selector: 'app-spaces-list',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, ModalComponent],
   templateUrl: './spaces-list.component.html',
   styleUrls: ['./spaces-list.component.scss']
@@ -321,7 +322,7 @@ export class SpacesListComponent implements OnInit, OnDestroy {
   }
 
   removePermission(space: CreativeSpace, userId: string): void {
-    if (!this.confirmationService.confirmAction('¿Seguro que quieres revocar el acceso de este usuario?')) return;
+    if (!this.confirmationService.confirmAction('Â¿Seguro que quieres revocar el acceso de este usuario?')) return;
 
     this.permissionLoadingBySpace[space.id] = true;
     this.permissionErrorBySpace[space.id] = '';

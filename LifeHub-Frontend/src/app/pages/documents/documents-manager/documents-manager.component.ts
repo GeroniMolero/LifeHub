@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, inject } from '@angular/core';
+﻿import { Component, DestroyRef, OnDestroy, OnInit, inject , ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
@@ -15,6 +15,7 @@ import { LayoutHeaderStateService } from '../../../services/layout-header-state.
 @Component({
   selector: 'app-documents',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, ReactiveFormsModule, RouterLink, ModalComponent],
   templateUrl: './documents-manager.component.html',
   styleUrls: ['./documents-manager.component.scss']

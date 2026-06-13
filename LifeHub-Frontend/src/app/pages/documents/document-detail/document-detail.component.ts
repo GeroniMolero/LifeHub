@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, SecurityContext, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnDestroy, OnInit, SecurityContext, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -25,6 +25,7 @@ import { MEDIA_EMBED_ALLOWED_DOMAINS } from '../../../config/media-allowlist.con
 @Component({
   selector: 'app-document-detail',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, ReactiveFormsModule, FormsModule, ModalComponent],
   templateUrl: './document-detail.component.html',
   styleUrls: ['./document-detail.component.scss']

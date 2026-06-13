@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Subject, debounceTime, takeUntil } from 'rxjs';
@@ -18,6 +18,7 @@ type EditUserTab = 'data' | 'password' | 'role';
 @Component({
   selector: 'app-admin',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, ReactiveFormsModule, ModalComponent],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.scss']

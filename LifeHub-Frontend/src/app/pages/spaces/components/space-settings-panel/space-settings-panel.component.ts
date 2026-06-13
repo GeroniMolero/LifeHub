@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+﻿import { Component, EventEmitter, Input, Output , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
@@ -7,6 +7,7 @@ import { SpacePrivacy } from '../../../../models/creative-space.model';
 @Component({
   selector: 'app-space-settings-panel',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './space-settings-panel.component.html',
   styleUrls: ['./space-settings-panel.component.scss']

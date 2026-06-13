@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ViewChild } from '@angular/core';
+﻿import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ViewChild , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -17,14 +17,14 @@ const FALLBACK_IMAGE = 'assets/images/music-fallback.jpg';
 const STATIC_TRACKS: PlayerTrack[] = [
   {
     id: 'static-1',
-    title: 'Aventure – A Beautiful Garden',
+    title: 'Aventure â€“ A Beautiful Garden',
     src: 'assets/music/aventure-garden.mp3',
     image: 'assets/images/aventure-garden.jpg',
     isStatic: true,
   },
   {
     id: 'static-2',
-    title: 'Inspiring Cinematic Music – Tunetank',
+    title: 'Inspiring Cinematic Music â€“ Tunetank',
     src: 'assets/music/inspiring-cinematic.mp3',
     image: 'assets/images/inspiring-cinematic.jpg',
     isStatic: true,
@@ -34,6 +34,7 @@ const STATIC_TRACKS: PlayerTrack[] = [
 @Component({
   selector: 'app-space-media-sidebar',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, FormsModule],
   templateUrl: './space-media-sidebar.component.html',
   styleUrls: ['./space-media-sidebar.component.scss']
@@ -225,7 +226,7 @@ export class SpaceMediaSidebarComponent implements AfterViewInit, OnChanges, OnD
 
   mediaTypeLabel(item: SpaceMediaReference): string {
     if (item.type === 'external-embed') return item.provider || 'Enlace';
-    if (item.mimeType?.startsWith('video/')) return 'Vídeo';
+    if (item.mimeType?.startsWith('video/')) return 'VÃ­deo';
     if (item.mimeType?.startsWith('image/')) return 'Imagen';
     return 'Local';
   }

@@ -1,0 +1,61 @@
+name: lifehub-local
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    container_name: lifehub-sql-local
+    user: root
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${DB_PASSWORD}"
+      MSSQL_PID: "Developer"
+    volumes:
+      - sql_local_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "${DB_PASSWORD}", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - lifehub-local-network
+
+  backend:
+    build:
+      context: ./LifeHub-Backend
+      dockerfile: Dockerfile
+    container_name: lifehub-backend-local
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=LifeHubDB;User=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;
+      - Jwt__Key=${JWT_KEY}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    networks:
+      - lifehub-local-network
+
+  frontend:
+    build:
+      context: ./LifeHub-Frontend
+      dockerfile: Dockerfile
+    container_name: lifehub-frontend-local
+    ports:
+      - "8090:80"
+    depends_on:
+      - backend
+    networks:
+      - lifehub-local-network
+    command: ["sh", "-c", "cp /etc/nginx/nginx.local.conf /etc/nginx/http.d/default.conf && nginx -g 'daemon off;'"]
+    volumes:
+      - ./LifeHub-Frontend/nginx.local.conf:/etc/nginx/nginx.local.conf:ro
+
+volumes:
+  sql_local_data:
+
+networks:
+  lifehub-local-network:
+    driver: bridge

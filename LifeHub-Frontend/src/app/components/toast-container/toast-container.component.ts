@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+﻿import { Component , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
 
@@ -7,6 +7,7 @@ import { ToastMessage, ToastService } from '../../services/toast.service';
 @Component({
   selector: 'app-toast-container',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule],
   templateUrl: './toast-container.component.html',
   styleUrls: ['./toast-container.component.scss']

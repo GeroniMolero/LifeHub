@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+﻿import { Component, EventEmitter, Input, Output , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { LayoutHeaderAction } from '../../../../services/layout-header-state.service';
@@ -6,6 +6,7 @@ import { LayoutHeaderAction } from '../../../../services/layout-header-state.ser
 @Component({
   selector: 'app-layout-header',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, RouterModule],
   templateUrl: './layout-header.component.html',
   styleUrls: ['./layout-header.component.scss']

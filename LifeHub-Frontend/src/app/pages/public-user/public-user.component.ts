@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, SecurityContext, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnDestroy, OnInit, SecurityContext, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -24,6 +24,7 @@ import { CdkDragDrop, moveItemInArray, DragDropModule } from '@angular/cdk/drag-
 @Component({
   selector: 'app-public-user',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, RouterLink, ReactiveFormsModule, ModalComponent, DragDropModule],
   templateUrl: './public-user.component.html',
   styleUrls: ['./public-user.component.scss']
