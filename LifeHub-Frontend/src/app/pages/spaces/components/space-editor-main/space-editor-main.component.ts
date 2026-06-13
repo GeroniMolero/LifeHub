@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -18,6 +18,7 @@ interface VisualMediaLayout {
 @Component({
   selector: 'app-space-editor-main',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './space-editor-main.component.html',
   styleUrls: ['./space-editor-main.component.scss']

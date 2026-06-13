@@ -1,4 +1,4 @@
-import { Component, OnInit, SecurityContext } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, SecurityContext } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -14,6 +14,7 @@ import { MEDIA_EMBED_ALLOWED_DOMAINS } from '../../config/media-allowlist.config
 @Component({
   selector: 'app-public-document',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, RouterLink],
   templateUrl: './public-document.component.html',
   styleUrls: ['./public-document.component.scss']

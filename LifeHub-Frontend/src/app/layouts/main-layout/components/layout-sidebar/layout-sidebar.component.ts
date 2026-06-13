@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+﻿import { Component, EventEmitter, Input, Output , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../../models/auth.model';
@@ -7,6 +7,7 @@ import { User } from '../../../../models/auth.model';
 @Component({
   selector: 'app-layout-sidebar',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, RouterModule],
   templateUrl: './layout-sidebar.component.html',
   styleUrls: ['./layout-sidebar.component.scss']

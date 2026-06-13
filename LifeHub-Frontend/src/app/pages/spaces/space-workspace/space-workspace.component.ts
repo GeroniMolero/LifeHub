@@ -1,4 +1,4 @@
-import { Component, DestroyRef, HostListener, OnDestroy, OnInit, SecurityContext, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, HostListener, OnDestroy, OnInit, SecurityContext, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -41,6 +41,7 @@ interface VisualMediaLayout {
 @Component({
   selector: 'app-space-workspace',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     CommonModule,
     ReactiveFormsModule,

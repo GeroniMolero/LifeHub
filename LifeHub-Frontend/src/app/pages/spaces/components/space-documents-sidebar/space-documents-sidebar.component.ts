@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+﻿import { Component, EventEmitter, Input, Output , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -8,6 +8,7 @@ import { Document, DocumentType } from '../../../../models/document.model';
 @Component({
   selector: 'app-space-documents-sidebar',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './space-documents-sidebar.component.html',
   styleUrls: ['./space-documents-sidebar.component.scss']
